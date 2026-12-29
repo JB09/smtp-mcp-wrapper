@@ -90,6 +90,10 @@ mcp = MCPServer(
     "email-mcp",
     title="Email (SMTP)",
     website_url="https://github.com/JB09/smtp-mcp-wrapper",
+    # Leave logging alone. By default the SDK calls logging.basicConfig() right
+    # here at import, which turns our own basicConfig() under __main__ into a
+    # no-op and drops the timestamps, levels and logger names it asks for.
+    log_level=None,
     # `cacheScope: public` (MCP 2026-07-28) says a cached result may be shared
     # across authorization contexts. That holds here — the catalog is static and
     # identical for every caller, so no identity-specific data can leak through a
